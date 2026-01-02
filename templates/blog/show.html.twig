@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+    <article style="max-width: 800px; margin: 20px auto;">
+        <h1>{{ post.title }}</h1>
+        <hr>
+        <div style="font-size: 1.2rem; line-height: 1.6;">
+            {{ post.content|nl2br }}
+        </div>
+        <hr>
+        <p>
+            <a href="{{ path('blog_index') }}">← Retour à la liste</a>
+        </p>
+    </article>
+{% endblock %}

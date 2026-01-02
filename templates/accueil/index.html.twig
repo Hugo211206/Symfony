@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <div style="text-align: center; margin-top: 50px;">
+        <h1>{{ titre }}</h1>
+
+        <p>
+            {% if user %}
+                Content de vous revoir, <strong>{{ user.userIdentifier }}</strong> !
+            {% else %}
+                Bonjour, visiteur. N'hésitez pas à vous inscrire.
+            {% endif %}
+        </p>
+
+        <p>Nous sommes le : {{ date|date('d/m/Y H:i') }}</p>
+
+        <hr style="width: 50%; margin: 2rem auto;">
+
+        <a href="{{ path('blog_index') }}" 
+           style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+            Accéder au Blog
+        </a>
+    </div>
+{% endblock %}

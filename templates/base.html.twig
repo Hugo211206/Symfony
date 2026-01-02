@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Mon Projet Symfony{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+        
+        <style>
+            body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+            .container { padding: 20px; max-width: 1200px; margin: auto; }
+            nav a { text-decoration: none; font-weight: bold; }
+            nav a:hover { text-decoration: underline; }
+        </style>
+
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body>
+        <nav style="background: #333; padding: 1rem; color: white; display: flex; gap: 20px; align-items: center;">
+            <strong>Symfony</strong>
+            
+            <a href="{{ path('app_accueil') }}" style="color: white;">Accueil</a>
+            <a href="{{ path('blog_index') }}" style="color: white;">Le Blog</a>
+
+            <div style="margin-left: auto;">
+                {% if app.user %}
+                    <span>Bonjour <strong>{{ app.user.userIdentifier }}</strong></span>
+                    <a href="{{ path('app_logout') }}" style="color: #ffb3b3; margin-left: 10px;">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" style="color: white;">Connexion</a>
+                    <a href="{{ path('app_register') }}" style="color: white; margin-left: 10px;">Inscription</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div class="container">
+            {% block body %}{% endblock %}
+        </div>
+
+    </body>
+</html>

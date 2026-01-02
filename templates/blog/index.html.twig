@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon blog{% endblock %}
+
+{% block body %}
+    <h1>Liste des articles</h1>
+
+    {% for message in app.flashes('success') %}
+        <div style="color: green; margin-bottom: 10px;">{{ message }}</div>
+    {% endfor %}
+
+    <ul>
+        {% for post in posts %}
+            <li>
+                <strong>
+                    <a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a>
+                </strong>
+            </li>
+        {% else %}
+            <li>Aucun article pour le moment.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{{ path('blog_new') }}"> + Ajouter un article</a>
+    </p>
+    <p>
+        <a href="{{ path('app_accueil') }}">Retour à l'accueil</a>
+    </p>
+{% endblock %}

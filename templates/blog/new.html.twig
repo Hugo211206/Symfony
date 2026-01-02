@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Post{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un article</h1>
+
+    <div style="max-width: 500px;">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" style="margin-top: 10px;">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+
+    <p>
+        <a href="{{ path('blog_index') }}">Annuler</a>
+    </p>
+{% endblock %}
